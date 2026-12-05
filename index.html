@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Botanical Collection & Point-Lines Studio</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="hud-top">
+      <div class="title-badge">
+        <span class="dot lily" id="mode-dot"></span>
+        <span id="mode-title">Stargazer Lily · Point-Lines</span>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="switch-container" data-active="lily" role="tablist" aria-label="3D Scene Switch">
+        <button class="switch-btn active" data-mode="lily" role="tab" aria-selected="true">
+          <span class="swatch swatch-lily"></span>
+          <span>Stargazer Lily</span>
+        </button>
+        <button class="switch-btn" data-mode="tulip" role="tab" aria-selected="false">
+          <span class="swatch swatch-tulip"></span>
+          <span>Tulip</span>
+        </button>
+        <button class="switch-btn" data-mode="spider" role="tab" aria-selected="false">
+          <span class="swatch swatch-spider"></span>
+          <span>Spider Lily</span>
+        </button>
+        <button class="switch-btn" data-mode="sunflower" role="tab" aria-selected="false">
+          <span class="swatch swatch-sunflower"></span>
+          <span>Sunflower</span>
+        </button>
+        <button class="switch-btn" data-mode="lavender" role="tab" aria-selected="false">
+          <span class="swatch swatch-lavender"></span>
+          <span>Lavender</span>
+        </button>
+        <button class="switch-btn" data-mode="hydrangea" role="tab" aria-selected="false">
+          <span class="swatch swatch-hydrangea"></span>
+          <span>Hydrangea</span>
+        </button>
+        <button class="switch-btn" data-mode="white" role="tab" aria-selected="false">
+          <span class="swatch swatch-white"></span>
+          <span>White Bush</span>
+        </button>
+        <button class="switch-btn" data-mode="alien" role="tab" aria-selected="false">
+          <span class="swatch swatch-alien"></span>
+          <span>Bioluminescent</span>
+        </button>
+        <button class="switch-btn" data-mode="hellebore" role="tab" aria-selected="false">
+          <span class="swatch swatch-hellebore"></span>
+          <span>Pink Hellebore</span>
+        </button>
+        <button class="switch-btn" data-mode="dewrose" role="tab" aria-selected="false">
+          <span class="swatch swatch-dewrose"></span>
+          <span>Dew Rose</span>
+        </button>
+      </div>
+
+      <div class="controls-bar">
+        <button class="icon-btn" id="btn-rotate" title="Toggle Auto-Rotate" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Rotate</span>
+        </button>
+        <button class="icon-btn" id="btn-reset" title="Reset Camera">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hint-text">Drag to orbit · Scroll to zoom · Left/Right arrows to switch · Space to pause wind</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
