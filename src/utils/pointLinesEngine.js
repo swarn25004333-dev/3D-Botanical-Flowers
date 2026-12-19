@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 
 export const TAU = Math.PI * 2;
-export const mobileQuality = matchMedia('(max-width: 900px)').matches;
 
 let _s = 20261110;
 export function seedRng(s = 20261110) {
@@ -364,7 +363,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2) },
+        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, 2) },
         uAlpha: { value: alpha },
         uBias: { value: bias },
         uHair: { value: 1.0 },
@@ -419,7 +418,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     bloomVal = Math.min(1.0, bloomVal + 0.018);
 
     const hairAmp = 1.0 + 0.45 * Math.sin(time * 0.55);
-    const ps = pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2);
+    const ps = pointSize * Math.min(window.devicePixelRatio || 1, 2);
 
     for (let i = 0; i < sharedMaterials.length; i++) {
       const u = sharedMaterials[i].uniforms;

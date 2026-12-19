@@ -20,8 +20,6 @@ import { buildHelleboreScene } from './scenes/hellebore.js';
 import { buildDewRoseScene } from './scenes/dewRose.js';
 
 const container = document.getElementById('app');
-// A lower rendering budget avoids excessive GPU work on small touch screens.
-const mobileQuality = matchMedia('(max-width: 900px)').matches;
 
 // Scene & Camera
 const scene = new THREE.Scene();
@@ -31,12 +29,12 @@ const DEFAULT_TARGET = new THREE.Vector3(0, 0.0, 0);
 camera.position.copy(DEFAULT_CAM_POS);
 
 // Renderer
-const renderer = new THREE.WebGLRenderer({ antialias: !mobileQuality, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = !mobileQuality;
+renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 container.appendChild(renderer.domElement);
 
@@ -132,8 +130,7 @@ const bgMesh = new THREE.Mesh(
                     + vec3(0.01, 0.09, 0.14) * neb2 * 0.45;
 
         // Pink Hellebore: warm golden-hour sunlit peach & sage garden bokeh
-        vec3 cHellebore = vec3(0.0);
-        if (uWeights.z > 0.001) cHellebore = renderGardenBokeh(
+        vec3 cHellebore = renderGardenBokeh(
           uv,
           vec3(0.86, 0.72, 0.54),
           vec3(0.64, 0.52, 0.36),
@@ -144,8 +141,7 @@ const bgMesh = new THREE.Mesh(
         );
 
         // Dew Rose: lush morning garden emerald & dappled sunlight bokeh
-        vec3 cDewrose = vec3(0.0);
-        if (uWeights.w > 0.001) cDewrose = renderGardenBokeh(
+        vec3 cDewrose = renderGardenBokeh(
           uv,
           vec3(0.22, 0.30, 0.14),
           vec3(0.14, 0.21, 0.08),
@@ -311,7 +307,6 @@ const bloomPass = new UnrealBloomPass(
   0.48,
   0.75
 );
-bloomPass.enabled = !mobileQuality;
 composer.addPass(bloomPass);
 
 const outputPass = new OutputPass();
@@ -429,10 +424,6 @@ controls.addEventListener('start', () => {
 function setMode(mode) {
   if (activeMode === mode || !MODES[mode]) return;
   activeMode = mode;
-  if (mobileQuality) {
-    // Avoid drawing two heavy scenes at once during a transition.
-    for (const key of MODE_KEYS) weights[key] = key === mode ? 1 : 0;
-  }
   ensureScene(mode);
   autoZoomGoal = MODES[mode].camZ;
 
@@ -562,8 +553,6 @@ function animate() {
   );
 
   scene.environmentIntensity = totalEnv;
-  // The bioluminescent scene relies on bloom for its appearance.
-  bloomPass.enabled = !mobileQuality || weights.alien > 0.01;
   bloomPass.strength = totalBloom;
   bloomPass.threshold = totalThreshold;
 
