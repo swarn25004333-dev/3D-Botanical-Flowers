@@ -21,7 +21,7 @@ import { buildDewRoseScene } from './scenes/dewRose.js';
 
 const container = document.getElementById('app');
 // A lower rendering budget avoids excessive GPU work on small touch screens.
-const mobileQuality = matchMedia('(max-width: 900px) and (pointer: coarse)').matches;
+const mobileQuality = matchMedia('(max-width: 900px)').matches;
 
 // Scene & Camera
 const scene = new THREE.Scene();
@@ -33,7 +33,7 @@ camera.position.copy(DEFAULT_CAM_POS);
 // Renderer
 const renderer = new THREE.WebGLRenderer({ antialias: !mobileQuality, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 1 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 0.8 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = !mobileQuality;
@@ -429,6 +429,10 @@ controls.addEventListener('start', () => {
 function setMode(mode) {
   if (activeMode === mode || !MODES[mode]) return;
   activeMode = mode;
+  if (mobileQuality) {
+    // Avoid drawing two heavy scenes at once during a transition.
+    for (const key of MODE_KEYS) weights[key] = key === mode ? 1 : 0;
+  }
   ensureScene(mode);
   autoZoomGoal = MODES[mode].camZ;
 

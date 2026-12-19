@@ -1,5 +1,6 @@
 import {
   TAU,
+  detailCount,
   LIGHT,
   seedRng,
   rand,
@@ -91,7 +92,7 @@ const C = {
 function addTepal(B, fr, o, mode, nPts, nHair) {
   const S = tulipSurface(o);
   const flameSeed = rnd(0, 40);
-  for (let i = 0; i < nPts; i++) {
+  for (let i = 0; i < detailCount(nPts); i++) {
     const u = Math.pow(rand(), 0.86);
     const v = rnd(-1, 1);
     const av = Math.abs(v);
@@ -147,7 +148,7 @@ function addTepal(B, fr, o, mode, nPts, nHair) {
     if (i % 14 === 0) B.surfSamples.push(W);
   }
 
-  for (let i = 0; i < nHair; i++) {
+  for (let i = 0; i < detailCount(nHair); i++) {
     const u = 0.06 + 0.94 * Math.pow(rand(), 0.8);
     const v = rand() < 0.5 ? -1 : 1;
     const P = S.pos(u, v);
@@ -189,7 +190,7 @@ function tulipTepalOpts(L, az, inner, openBoost) {
 
 function addTulipStamens(B, fr, L) {
   const base = rnd(0, TAU);
-  for (let k = 0; k < 760; k++) {
+  for (let k = 0; k < detailCount(760); k++) {
     const t = rand();
     const th = rnd(0, TAU);
     const lobe = 1.0 + 0.26 * Math.cos(3.0 * th) * smooth(0.62, 1.0, t);
@@ -206,14 +207,14 @@ function addTulipStamens(B, fr, L) {
     const ca = Math.cos(a);
     const sa = Math.sin(a);
     const at = (t) => [ca * spread * len * Math.sin(t * 1.45), sa * spread * len * Math.sin(t * 1.45), len * t];
-    for (let k = 0; k < 360; k++) {
+    for (let k = 0; k < detailCount(360); k++) {
       const t = rand() * 0.6;
       const p = at(t);
       const j = 0.01 * L;
       const c = mix3([0.24, 0.14, 0.3], [0.6, 0.5, 0.28], t);
       put(B.PTS, fr.pt([p[0] + rnd(-j, j), p[1] + rnd(-j, j), p[2] + rnd(-j, j)]), c, [0, 0, 0], rand(), 0);
     }
-    for (let k = 0; k < 500; k++) {
+    for (let k = 0; k < detailCount(500); k++) {
       const t = 0.56 + 0.44 * rand();
       const p = at(t);
       const th = rnd(0, TAU);
@@ -275,7 +276,7 @@ function addTulipLeaf(B, origin, axis, az, L) {
 
 function addTulipBud(B, center, axis, L) {
   const fr = frame(center, axis);
-  for (let i = 0; i < 7500; i++) {
+  for (let i = 0; i < detailCount(7500); i++) {
     const s = rand();
     const th = rnd(0, TAU);
     const seam = Math.cos(3 * th);
