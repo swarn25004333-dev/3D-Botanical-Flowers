@@ -24,10 +24,29 @@
           <p class="letter-signature">With affection,<br /><span>Nini ♡</span></p>
         </div>
         <p class="welcome-dedication">Every flower is beautiful, but none as beautiful as you.</p>
+        <button id="open-universe" class="universe-entry" type="button">✦ &nbsp; Visit Our Little Universe</button>
         <button id="open-garden" class="welcome-button" type="button">Explore Your Flowers <span aria-hidden="true">↗</span></button>
         <p class="welcome-footer">A LITTLE GARDEN, ALWAYS HERE FOR YOU</p>
       </div>
     </main>
+    <section class="universe" id="universe" aria-labelledby="universe-title" hidden>
+      <div class="universe-inner">
+        <button class="universe-back" id="universe-back" type="button">← Back to your letter</button>
+        <p class="universe-eyebrow">A LITTLE SPACE JUST FOR YOU</p>
+        <h2 id="universe-title" tabindex="-1">Our Little <em>Universe</em></h2>
+        <p class="universe-intro">For you, Madamjii. Tap a star and discover a little note from me.</p>
+        <div class="star-field" aria-label="Six stars with messages">
+          <button class="star star-1" type="button" aria-label="Open star one" data-note="No matter how ordinary today feels, you make the world a little brighter just by being in it.">✦</button>
+          <button class="star star-2" type="button" aria-label="Open star two" data-note="On the days you forget how special you are, I hope you remember that someone is always cheering for you.">✦</button>
+          <button class="star star-3" type="button" aria-label="Open star three" data-note="You deserve gentle mornings, peaceful nights, and a thousand little reasons to smile.">✦</button>
+          <button class="star star-4" type="button" aria-label="Open star four" data-note="If I could, I would collect all the stars and keep them here just to make you smile.">✦</button>
+          <button class="star star-5" type="button" aria-label="Open star five" data-note="Even from far away, I hope this little corner reminds you how much you mean to me.">✦</button>
+          <button class="star star-6" type="button" aria-label="Open star six" data-note="You are worthy of all the love and kindness you so easily bring into the world. ♡">✦</button>
+        </div>
+        <div class="star-note" aria-live="polite"><p class="star-note-label">A NOTE FROM NINI ♡</p><p id="star-message">The stars are waiting for you.</p></div>
+        <p class="universe-footer">A LITTLE UNIVERSE, MADE WITH AFFECTION</p>
+      </div>
+    </section>
     <div id="garden" inert>
     <div id="app"></div>
 
@@ -88,6 +107,23 @@
 
     </div>
     <script type="module">
+      const universe = document.getElementById('universe');
+      const welcome = document.getElementById('welcome');
+      const universeEntry = document.getElementById('open-universe');
+      universeEntry.addEventListener('click', () => {
+        universe.hidden = false;
+        welcome.inert = true;
+        document.getElementById('universe-title').focus({ preventScroll: true });
+      });
+      document.getElementById('universe-back').addEventListener('click', () => {
+        universe.hidden = true;
+        welcome.inert = false;
+        universeEntry.focus({ preventScroll: true });
+      });
+      document.querySelectorAll('.star').forEach(star => star.addEventListener('click', () => {
+        document.getElementById('star-message').textContent = star.dataset.note;
+        document.querySelectorAll('.star').forEach(item => item.classList.toggle('selected', item === star));
+      }));
       const button = document.getElementById('open-garden');
       button.addEventListener('click', async () => {
         button.disabled = true;
