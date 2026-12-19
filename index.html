@@ -3,9 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D Botanical Collection & Point-Lines Studio</title>
+    <meta name="theme-color" content="#f9f0ed" />
+    <title>A Little Garden for Madamjii</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <main class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-inner">
+        <div class="welcome-flower" aria-hidden="true">✿</div>
+        <p class="welcome-eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <p class="welcome-name">For you, Madamjii <span aria-hidden="true">♡</span></p>
+        <h1 id="welcome-title">If Flowers<br /><em>Could Speak...</em></h1>
+        <div class="welcome-rule" aria-hidden="true"><span>✧</span></div>
+        <div class="letter">
+          <p>They would probably tell you everything I struggle to put into words.</p>
+          <p>I could have bought you flowers, but eventually, they would fade. So I decided to create a little garden for you, where the flowers never wilt and you can visit whenever you want.</p>
+          <p>Every flower here is a little reminder of how special you are to me.</p>
+          <p>And if someday you're having a bad day, I hope this little garden gives you a reason to smile.</p>
+          <p class="letter-emphasis">You deserve flowers, even on the most ordinary days.</p>
+          <p class="letter-signature">With affection,<br /><span>Nini ♡</span></p>
+        </div>
+        <p class="welcome-dedication">Every flower is beautiful, but none as beautiful as you.</p>
+        <button id="open-garden" class="welcome-button" type="button">Explore Your Flowers <span aria-hidden="true">↗</span></button>
+        <p class="welcome-footer">A LITTLE GARDEN, ALWAYS HERE FOR YOU</p>
+      </div>
+    </main>
+    <div id="garden" inert>
     <div id="app"></div>
 
     <div class="hud-top">
@@ -63,6 +86,23 @@
 
     <div class="hint-text">Drag to orbit · Scroll to zoom · Left/Right arrows to switch · Space to pause wind</div>
 
-    <script type="module" src="/src/main.js"></script>
+    </div>
+    <script type="module">
+      const button = document.getElementById('open-garden');
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        button.textContent = 'Opening your garden…';
+        try {
+          await import('/src/main.js');
+          document.getElementById('garden').inert = false;
+          document.getElementById('welcome').remove();
+          document.getElementById('btn-rotate').focus({ preventScroll: true });
+        } catch (error) {
+          console.error(error);
+          button.disabled = false;
+          button.textContent = 'Try opening your garden again';
+        }
+      });
+    </script>
   </body>
 </html>

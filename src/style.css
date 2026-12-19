@@ -285,3 +285,35 @@ canvas {
   pointer-events: none;
   white-space: nowrap;
 }
+
+/* A quiet, scrollable letter that fits small phone screens. */
+.welcome {
+  position: fixed; inset: 0; z-index: 100; overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 5%, #fff9f5 0%, #f9f0ed 45%, #f3e4e3 100%);
+  color: #503a40; user-select: text; -webkit-overflow-scrolling: touch;
+}
+.welcome-inner {
+  max-width: 560px; margin: 0 auto; padding: max(42px, env(safe-area-inset-top)) 27px max(40px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.welcome-flower { color: #cb8a9b; font-size: 43px; line-height: 1; text-shadow: 0 0 25px #eab6c2; animation: gentle-glow 4s ease-in-out infinite alternate; }
+.welcome-eyebrow, .welcome-footer { color: #a47f83; font-size: 9px; letter-spacing: .21em; font-weight: 600; }
+.welcome-eyebrow { margin: 19px 0 36px; }
+.welcome-name { color: #b07784; font-family: Georgia, serif; font-size: 16px; font-style: italic; margin-bottom: 18px; }
+.welcome h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(41px, 11vw, 60px); font-weight: 400; line-height: 1.08; letter-spacing: -.035em; color: #51373e; }
+.welcome h1 em { color: #bb7d8c; font-weight: 400; }
+.welcome-rule { display: flex; align-items: center; gap: 13px; max-width: 180px; margin: 28px auto; color: #c58d9c; }
+.welcome-rule::before, .welcome-rule::after { content: ''; height: 1px; flex: 1; background: #dec5c6; }
+.letter { max-width: 420px; margin: auto; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.8; color: #6c555a; }
+.letter p { margin: 0 0 19px; }
+.letter .letter-emphasis { color: #a26475; font-style: italic; font-size: 18px; }
+.letter .letter-signature { margin: 27px 0 32px; font-size: 15px; }
+.letter-signature span { color: #a26475; font-size: 21px; font-style: italic; }
+.welcome-dedication { color: #94717a; font-family: Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.6; max-width: 330px; margin: 0 auto 20px; }
+.welcome-button { appearance: none; border: 0; border-radius: 100px; background: #a96578; color: white; font: 600 14px system-ui, sans-serif; padding: 17px 24px; min-height: 52px; width: min(100%, 300px); box-shadow: 0 9px 25px #b7778844; cursor: pointer; }
+.welcome-button span { padding-left: 12px; }
+.welcome-button:focus-visible { outline: 3px solid #68424d; outline-offset: 4px; }
+.welcome-button:disabled { opacity: .7; }
+.welcome-footer { margin-top: 28px; line-height: 1.6; }
+@keyframes gentle-glow { from { opacity: .8; transform: translateY(0); } to { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .welcome-flower { animation: none; } }
