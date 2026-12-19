@@ -33,7 +33,7 @@ camera.position.copy(DEFAULT_CAM_POS);
 // Renderer
 const renderer = new THREE.WebGLRenderer({ antialias: !mobileQuality, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.2 : 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = !mobileQuality;

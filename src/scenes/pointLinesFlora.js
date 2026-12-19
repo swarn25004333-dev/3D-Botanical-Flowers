@@ -1,6 +1,5 @@
 import {
   TAU,
-  detailCount,
   LIGHT,
   seedRng,
   rand,
@@ -39,7 +38,7 @@ function addLilyPetal(B, fr, o, mode, nPts, nHair) {
   for (let i = 0; i < (mode === 'lily' ? 105 : 40); i++) {
     spots.push([0.07 + 0.62 * Math.pow(rand(), 1.25), rnd(-0.8, 0.8), rnd(0.004, 0.011) * o.L]);
   }
-  for (let i = 0; i < detailCount(nPts); i++) {
+  for (let i = 0; i < nPts; i++) {
     const u = Math.pow(rand(), 0.85);
     const v = rnd(-1, 1);
     const av = Math.abs(v);
@@ -90,7 +89,7 @@ function addLilyPetal(B, fr, o, mode, nPts, nHair) {
     put(B.PTS, W, c, [0, 0, 0], rand(), 0);
     if (i % 15 === 0) B.surfSamples.push(W);
   }
-  for (let i = 0; i < detailCount(nHair); i++) {
+  for (let i = 0; i < nHair; i++) {
     const u = 0.06 + 0.94 * Math.pow(rand(), 0.8);
     const v = rand() < 0.5 ? -1 : 1;
     const P = S.pos(u, v);
@@ -142,7 +141,7 @@ function addLily(B, center, axis, L, opts = {}) {
       const ca = Math.cos(a);
       const sa = Math.sin(a);
       const at = (t) => [ca * spread * len * t * t, sa * spread * len * t * t, len * t * (1 - 0.15 * t)];
-      for (let k = 0; k < detailCount(420); k++) {
+      for (let k = 0; k < 420; k++) {
         const t = rand();
         const p = at(t);
         const j = 0.007 * L;
@@ -183,7 +182,7 @@ function addLily(B, center, axis, L, opts = {}) {
 
 function addLilyBud(B, center, axis, L) {
   const fr = frame(center, axis);
-  for (let i = 0; i < detailCount(7200); i++) {
+  for (let i = 0; i < 7200; i++) {
     const s = rand();
     const th = rnd(0, TAU);
     const rib = Math.cos(3 * th);
@@ -256,7 +255,7 @@ function addSpiderFloret(B, center, axis, L, umbelUpWorld, nPtsPerTepal = 1750) 
     pollen: [1.0, 0.94, 0.54],
   };
 
-  for (let i = 0; i < detailCount(240); i++) {
+  for (let i = 0; i < 240; i++) {
     const t = rand();
     const th = rnd(0, TAU);
     const rad = (0.022 + 0.015 * t) * L;
@@ -285,7 +284,7 @@ function addSpiderFloret(B, center, axis, L, umbelUpWorld, nPtsPerTepal = 1750) 
       keel: 0.15,
     };
     const S = petalSurface(o);
-    for (let j = 0; j < detailCount(nPtsPerTepal); j++) {
+    for (let j = 0; j < nPtsPerTepal; j++) {
       const u = Math.pow(rand(), 0.88);
       const v = rnd(-1, 1);
       const av = Math.abs(v);
@@ -323,7 +322,7 @@ function addSpiderFloret(B, center, axis, L, umbelUpWorld, nPtsPerTepal = 1750) 
       );
       if (j % 18 === 0) B.surfSamples.push(W);
     }
-    for (let j = 0; j < detailCount(130); j++) {
+    for (let j = 0; j < 130; j++) {
       const u = 0.06 + 0.94 * Math.pow(rand(), 0.8);
       const v = rand() < 0.5 ? -1 : 1;
       const P = S.pos(u, v);
@@ -372,7 +371,7 @@ function addSpiderFloret(B, center, axis, L, umbelUpWorld, nPtsPerTepal = 1750) 
       put(B.FIL, fr.pt(at(t0)), t0 > 0.92 ? mix3(c0, C.anther, (t0 - 0.92) / 0.08) : c0, [0, 0, 0], filSeed, t0 * 0.25);
       put(B.FIL, fr.pt(at(t1)), t1 > 0.92 ? mix3(c1, C.anther, (t1 - 0.92) / 0.08) : c1, [0, 0, 0], filSeed, t1 * 0.25);
     }
-    for (let k = 0; k < detailCount(280); k++) {
+    for (let k = 0; k < 280; k++) {
       const t = Math.pow(rand(), 0.94);
       const p = at(t);
       const j = 0.0034 * L * (1 - 0.3 * t);
@@ -386,7 +385,7 @@ function addSpiderFloret(B, center, axis, L, umbelUpWorld, nPtsPerTepal = 1750) 
     const ortho = cross(tangent, side);
     if (!isStyle) {
       const halfArc = 0.056 * L;
-      for (let k = 0; k < detailCount(240); k++) {
+      for (let k = 0; k < 240; k++) {
         const s = rnd(-1, 1);
         const th = rnd(0, TAU);
         const rad = 0.014 * L * Math.sqrt(Math.max(0.05, 1 - 0.78 * s * s));
@@ -409,7 +408,7 @@ function addSpiderUmbel(B, center, normalAxis, opts = {}) {
   const tiltForward = opts.forward || 0.22;
   const fr = frame(center, normalAxis);
   const startAz = rnd(0, TAU);
-  for (let i = 0; i < detailCount(800); i++) {
+  for (let i = 0; i < 800; i++) {
     const s = rand();
     const th = rnd(0, TAU);
     const rad = 0.054 * Math.sin(Math.PI * Math.pow(s, 0.75)) + 0.012;
@@ -466,7 +465,7 @@ function addSunflower(B, center, axis, L, opts = {}) {
     addLeaf(B, fr.pt([Math.cos(baz) * discR * 0.85, Math.sin(baz) * discR * 0.85, -0.04 * L]), fr.dir([0, 0, -0.25]), baz, L * 0.48, 0.24, [0.12, 0.28, 0.08], [0.3, 0.5, 0.16], 480);
   }
 
-  for (let i = 0; i < detailCount(12500); i++) {
+  for (let i = 0; i < 12500; i++) {
     const idx = rand() * 900;
     const t = Math.sqrt(idx / 900);
     const th = idx * golden + rnd(-0.18, 0.18);
@@ -499,7 +498,7 @@ function addSunflower(B, center, axis, L, opts = {}) {
       fr: rnd(14, 22), ph: rnd(0, TAU), keel: 0.08,
     };
     const S = petalSurface(o);
-    for (let i = 0; i < detailCount(1250); i++) {
+    for (let i = 0; i < 1250; i++) {
       const u = Math.pow(rand(), 0.86), v = rnd(-1, 1), av = Math.abs(v);
       const P = S.pos(u, v), e = 0.004;
       const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
@@ -519,7 +518,7 @@ function addSunflower(B, center, axis, L, opts = {}) {
       put(B.PTS, W, [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)], [0, 0, 0], rand(), 0);
       if (i % 20 === 0) B.surfSamples.push(W);
     }
-    for (let i = 0; i < detailCount(65); i++) {
+    for (let i = 0; i < 65; i++) {
       const u = 0.1 + 0.9 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
       const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03), v * 1.25);
       let d = norm([Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]]);
@@ -588,7 +587,7 @@ function addLavenderSpike(B, basePt, tipPt, ctrlPt, L = 1.15) {
       const fFrame = frame(fCenter, fDir);
 
       const nPts = (1200 * taper) | 0;
-      for (let i = 0; i < detailCount(nPts); i++) {
+      for (let i = 0; i < nPts; i++) {
         const u = Math.pow(rand(), 0.85);
         const th = rnd(0, TAU);
         const lobeFlare = u > 0.45 ? 1.0 + 0.65 * smooth(0.45, 1.0, u) * (0.6 + 0.4 * Math.cos(2 * th)) : 0.72;
@@ -670,7 +669,7 @@ function addHydrangeaFloret(B, center, axis, L, palette) {
       fr: rnd(10, 15), ph: rnd(0, TAU), keel: 0.04,
     };
     const S = petalSurface(o);
-    for (let i = 0; i < detailCount(520); i++) {
+    for (let i = 0; i < 520; i++) {
       const u = Math.pow(rand(), 0.85), v = rnd(-1, 1), av = Math.abs(v);
       const P = S.pos(u, v), e = 0.004;
       const Pu = S.pos(u + e, v), Pv = S.pos(u, v + e);
@@ -690,7 +689,7 @@ function addHydrangeaFloret(B, center, axis, L, palette) {
       put(B.PTS, W, [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)], [0, 0, 0], rand(), 0);
       if (i % 16 === 0) B.surfSamples.push(W);
     }
-    for (let i = 0; i < detailCount(24); i++) {
+    for (let i = 0; i < 24; i++) {
       const u = 0.15 + 0.85 * Math.pow(rand(), 0.8), v = rand() < 0.5 ? -1 : 1;
       const P = S.pos(u, v), Q = S.pos(Math.min(1.02, u + 0.03), v * 1.2);
       let d = norm([Q[0] - P[0], Q[1] - P[1], Q[2] - P[2]]);

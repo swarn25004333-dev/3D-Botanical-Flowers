@@ -2,7 +2,6 @@ import * as THREE from 'three';
 
 export const TAU = Math.PI * 2;
 export const mobileQuality = matchMedia('(max-width: 900px)').matches;
-export const detailCount = (count) => mobileQuality ? Math.max(1, Math.round(count * 0.8)) : count;
 
 let _s = 20261110;
 export function seedRng(s = 20261110) {
@@ -72,7 +71,7 @@ export function addStem(
   darkCol = [0.14, 0.3, 0.11],
   liteCol = [0.28, 0.5, 0.18]
 ) {
-  for (let i = 0; i < detailCount(nPts); i++) {
+  for (let i = 0; i < nPts; i++) {
     const t = rand();
     const m = 1 - t;
     const th = rnd(0, TAU);
@@ -88,7 +87,6 @@ export function addStem(
 }
 
 export function addConnections(B, count = 5600, tint = [1.0, 0.94, 0.92]) {
-  count = detailCount(count);
   const bins = new Map();
   const bh = 0.022;
   B.surfSamples.forEach((p, i) => {
@@ -200,7 +198,7 @@ export function addLeaf(
     ph: rnd(0, TAU),
   };
   const S = petalSurface(o);
-  for (let i = 0; i < detailCount(nPts); i++) {
+  for (let i = 0; i < nPts; i++) {
     const u = Math.pow(rand(), 0.85);
     const v = rnd(-1, 1);
     const av = Math.abs(v);
@@ -230,7 +228,7 @@ export function addLeaf(
     );
     if (i % 18 === 0) B.surfSamples.push(W);
   }
-  for (let i = 0; i < detailCount(140); i++) {
+  for (let i = 0; i < 140; i++) {
     const u = 0.08 + 0.92 * Math.pow(rand(), 0.8);
     const v = rand() < 0.5 ? -1 : 1;
     const P = S.pos(u, v);
@@ -366,7 +364,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.2 : 2) },
+        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2) },
         uAlpha: { value: alpha },
         uBias: { value: bias },
         uHair: { value: 1.0 },
@@ -421,7 +419,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     bloomVal = Math.min(1.0, bloomVal + 0.018);
 
     const hairAmp = 1.0 + 0.45 * Math.sin(time * 0.55);
-    const ps = pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.2 : 2);
+    const ps = pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.5 : 2);
 
     for (let i = 0; i < sharedMaterials.length; i++) {
       const u = sharedMaterials[i].uniforms;
