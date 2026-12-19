@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 export const TAU = Math.PI * 2;
 export const mobileQuality = matchMedia('(max-width: 900px)').matches;
-export const detailCount = (count) => mobileQuality ? Math.max  (1, Math.round(count * 0.35)) : count;
+export const detailCount = (count) => mobileQuality ? Math.max(1, Math.round(count * 0.8)) : count;
 
 let _s = 20261110;
 export function seedRng(s = 20261110) {
@@ -320,18 +320,15 @@ void main() {
 }
 `;
 
-function toBufferGeometry(arr, verticesPerPrimitive = 1, thin = false) {
-  const sourceCount = arr.length / 11;
-  const stride = mobileQuality && thin ? 2 : 1;
-  const count = Math.ceil(sourceCount / verticesPerPrimitive / stride) * verticesPerPrimitive;
+function toBufferGeometry(arr) {
+  const count = arr.length / 11;
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
   const vec = new Float32Array(count * 3);
   const sf = new Float32Array(count * 2);
 
   for (let i = 0; i < count; i++) {
-    const sourceIndex = Math.floor(i / verticesPerPrimitive) * stride * verticesPerPrimitive + i % verticesPerPrimitive;
-    const o = sourceIndex * 11;
+    const o = i * 11;
     const i3 = i * 3;
     const i2 = i * 2;
     pos[i3] = arr[o];
@@ -369,7 +366,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1 : 2) },
+        uPs: { value: pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.2 : 2) },
         uAlpha: { value: alpha },
         uBias: { value: bias },
         uHair: { value: 1.0 },
@@ -386,13 +383,13 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
   }
 
   if (B.PTS.length > 0) {
-    const ptsGeo = toBufferGeometry(B.PTS, 1, true);
+    const ptsGeo = toBufferGeometry(B.PTS);
     const ptsMat = makeMat(1.0, 0.0, false, true);
     inner.add(new THREE.Points(ptsGeo, ptsMat));
   }
 
   if (B.CONN.length > 0) {
-    const connGeo = toBufferGeometry(B.CONN, 2, true);
+    const connGeo = toBufferGeometry(B.CONN);
     const connMat = makeMat(0.2, 0.0, true, false);
     inner.add(new THREE.LineSegments(connGeo, connMat));
   }
@@ -404,7 +401,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
   }
 
   if (B.HAIR.length > 0) {
-    const hairGeo = toBufferGeometry(B.HAIR, 2, true);
+    const hairGeo = toBufferGeometry(B.HAIR);
     const hairMat = makeMat(0.72, 0.015, true, false);
     inner.add(new THREE.LineSegments(hairGeo, hairMat));
   }
@@ -424,7 +421,7 @@ export function buildPointLinesThreeGroup(B, { scale = 0.72, yOffset = 0.25, poi
     bloomVal = Math.min(1.0, bloomVal + 0.018);
 
     const hairAmp = 1.0 + 0.45 * Math.sin(time * 0.55);
-    const ps = pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1 : 2);
+    const ps = pointSize * Math.min(window.devicePixelRatio || 1, mobileQuality ? 1.2 : 2);
 
     for (let i = 0; i < sharedMaterials.length; i++) {
       const u = sharedMaterials[i].uniforms;
