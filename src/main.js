@@ -14,10 +14,6 @@ import {
   buildPointLinesLavenderScene,
   buildPointLinesHydrangeaScene,
 } from './scenes/pointLinesFlora.js';
-import { buildWhiteBushScene } from './scenes/whiteBush.js';
-import { buildAlienFloraScene } from './scenes/alienFlora.js';
-import { buildHelleboreScene } from './scenes/hellebore.js';
-import { buildDewRoseScene } from './scenes/dewRose.js';
 
 const container = document.getElementById('app');
 
@@ -242,50 +238,7 @@ const MODES = {
     build: buildPointLinesHydrangeaScene,
     pos: [0, 0.0, 0],
   },
-  white: {
-    title: 'White Campanula Bush',
-    isPointLines: false,
-    bloom: 0.0,
-    threshold: 0.92,
-    env: 0.55,
-    dotClass: '',
-    camZ: 4.15,
-    build: buildWhiteBushScene,
-    pos: [0, -0.04, 0],
-  },
-  alien: {
-    title: 'Bioluminescent Alien Flora',
-    isPointLines: false,
-    bloom: 0.45,
-    threshold: 0.45,
-    env: 0.22,
-    dotClass: 'alien',
-    camZ: 4.3,
-    build: buildAlienFloraScene,
-    pos: [0, 0.04, 0],
-  },
-  hellebore: {
-    title: 'Double Pink Speckled Hellebore',
-    isPointLines: false,
-    bloom: 0.02,
-    threshold: 0.88,
-    env: 0.65,
-    dotClass: 'hellebore',
-    camZ: 3.15,
-    build: buildHelleboreScene,
-    pos: [0, 0.02, 0],
-  },
-  dewrose: {
-    title: 'Bi-Color Morning Dew Rose',
-    isPointLines: false,
-    bloom: 0.04,
-    threshold: 0.86,
-    env: 0.78,
-    dotClass: 'dewrose',
-    camZ: 3.1,
-    build: buildDewRoseScene,
-    pos: [0, 0.04, 0],
-  },
+
 };
 
 const MODE_KEYS = Object.keys(MODES);
@@ -388,7 +341,7 @@ scene.add(new THREE.Points(moteGeo, moteMat));
 
 // Lazy Scene Cache (builds each scene on first visit for instant startup)
 const scenesMap = {};
-const weights = {};
+const weights = { white: 0, alien: 0, hellebore: 0, dewrose: 0 };
 MODE_KEYS.forEach((k) => {
   weights[k] = k === 'lily' ? 1 : 0;
 });
